@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jnana Patha school quiz show</title>
+<meta name="claude:search" content="An interactive team quiz show for a school event, for Classes 7 to 10 on the Karnataka state syllabus. A host clicks through an animated introduction of the institution, its founders, headmaster, schools and staff, then runs seven subject rounds of twelve questions for six teams, with a timer, skip, a question picker, a scoreboard, sound effects and an English or Kannada switch. Black stage with gold and silver light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@600;800&family=Chakra+Petch:wght@500;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<section class="scr on" id="login">
+  <form class="card" id="loginForm">
+    <h2 class="gold">ಜ್ಞಾನ ಪಥ · Jnana Patha Quiz</h2>
+    <div class="row"><span>ಬಳಕೆದಾರ · User</span><div class="chips" id="cUser"></div></div>
+    <label class="row" for="lPass"><span>ಪಾಸ್‌ವರ್ಡ್ · Password</span><input class="inp" id="lPass" type="password" autocomplete="off"></label>
+    <div class="msg bad" id="lMsg" role="status"></div>
+    <div class="navrow" style="justify-content:flex-end"><button class="btn go" type="submit">ಲಾಗಿನ್ · Log in</button></div>
+  </form>
+</section>
+
+<section class="scr" id="sessions">
+  <div class="card">
+    <div class="navrow" style="justify-content:space-between"><h2 class="gold" id="seTitle">Sessions</h2><div class="tools"><span class="note" id="seUser"></span><button class="btn" id="seIntro" type="button">Introduction</button><button class="btn" id="seOut" type="button">Log out</button></div></div>
+    <div class="rlist" id="seList"></div>
+    <div class="navrow" style="justify-content:flex-end"><button class="btn go" id="seNew" type="button">New session</button></div>
+  </div>
+</section>
+
+<section class="scr" id="intro">
+  <div class="stagebar">
+    <div class="brand">ಜ್ಞಾನ ಪಥ · Jnana Patha Quiz</div>
+    <div class="tools">
+      <button class="btn" id="introSound" type="button">Sound: On</button>
+      <button class="btn" id="introFs" type="button">Full screen</button>
+      <button class="btn" id="introSkip" type="button">Skip to quiz</button>
+    </div>
+  </div>
+
+  <div class="slide on">
+    <label class="ph banner an"><img data-k="school" alt="ಶಾಲೆಯ ಚಿತ್ರ"><input type="file" accept="image/*" hidden data-k="school"></label>
+    <label class="ph logo an" style="--i:1"><img data-k="logo" alt="ಸಂಸ್ಥೆಯ ಲಾಂಛನ"><input type="file" accept="image/*" hidden data-k="logo"></label>
+    <h1 class="inst gold an" style="--i:2">ಶ್ರೀ ಶಿವಾನಂದ ಶಿಕ್ಷಣ ಸಂಸ್ಥೆ</h1>
+    <div class="place an" style="--i:3">ಮೈಗೂರ · ತಾಲೂಕ ಜಮಖಂಡಿ · ಜಿಲ್ಲೆ ಬಾಗಲಕೋಟೆ</div>
+    <div class="since an" style="--i:4">ಸಂಸ್ಥೆ ಸ್ಥಾಪನೆ ದಿನಾಂಕ: 28-04-1994</div>
+  </div>
+
+  <div class="slide">
+    <div class="ppl">
+      <figure class="pp an" style="--i:1"><label class="ph"><img data-k="f1" alt="ಪೂಜ್ಯ ಶ್ರೀ ಗುರುಪ್ರಸಾದ ಮಹಾಸ್ವಾಮಿಗಳು"><input type="file" accept="image/*" hidden data-k="f1"></label><b class="gold">ಪೂಜ್ಯ ಶ್ರೀ ಗುರುಪ್ರಸಾದ ಮಹಾಸ್ವಾಮಿಗಳು</b><small>ಸಂಸ್ಥಾಪಕರು</small></figure>
+      <figure class="pp an" style="--i:4"><label class="ph"><img data-k="f2" alt="ಪೂಜ್ಯ ಶ್ರೀ ಮಲ್ಲಯ್ಯ ಮಹಾಸ್ವಾಮಿಗಳು"><input type="file" accept="image/*" hidden data-k="f2"></label><b class="gold">ಪೂಜ್ಯ ಶ್ರೀ ಮಲ್ಲಯ್ಯ ಮಹಾಸ್ವಾಮಿಗಳು</b><small>ಸಂಸ್ಥಾಪಕರು</small></figure>
+      <figure class="pp mid an" style="--i:7"><label class="ph"><img data-k="hm" alt="ಶ್ರೀ ಪ್ರಕಾಶ ರಾಠೋಡ"><input type="file" accept="image/*" hidden data-k="hm"></label><b class="gold">ಶ್ರೀ ಪ್ರಕಾಶ ರಾಠೋಡ</b><small>ಮುಖ್ಯಗುರುಗಳು · Head Master</small></figure>
+    </div>
+  </div>
+
+  <div class="slide">
+    <h2 class="stitle gold an">ಸಂಸ್ಥೆಯ ಅಡಿಯಲ್ಲಿ ನಡೆಯುತ್ತಿರುವ ಶಾಲೆಗಳು</h2>
+    <div class="schools">
+      <div class="school an" style="--i:2"><i>1</i><svg viewBox="0 0 64 64" fill="none" stroke="#dfe4ec" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="9"/><path d="M14 54c2-12 9-18 18-18s16 6 18 18"/><path d="M48 12l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" stroke="#e8c35a"/></svg><b>ಶ್ರೀ ಮಲ್ಲಿಕಾರ್ಜುನ ಪೂರ್ವ ಪ್ರಾಥಮಿಕ ಶಾಲೆ</b></div>
+      <div class="school an" style="--i:5"><i>2</i><svg viewBox="0 0 64 64" fill="none" stroke="#dfe4ec" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26l26-14 26 14-26 14z"/><path d="M16 32v12c8 7 24 7 32 0V32"/><path d="M58 26v16" stroke="#e8c35a"/></svg><b>ಶ್ರೀ ಮಲ್ಲಿಕಾರ್ಜುನ ಆಂಗ್ಲ ಮಾಧ್ಯಮ ಪ್ರಾಥಮಿಕ ಮತ್ತು ಪ್ರೌಢಶಾಲೆ</b></div>
+      <div class="school an" style="--i:8"><i>3</i><svg viewBox="0 0 64 64" fill="none" stroke="#dfe4ec" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 54V28l24-16 24 16v26z"/><path d="M26 54V38h12v16"/><path d="M32 12V4l8 3-8 3" stroke="#e8c35a"/></svg><b>ಶ್ರೀ ಶಿವಾನಂದ ಕನ್ನಡ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ</b></div>
+    </div>
+  </div>
+
+  <div class="slide">
+    <h2 class="stitle gold an">ಶಾಲಾ ಸಿಬ್ಬಂದಿ ವರ್ಗ</h2>
+    <div class="staff" id="staff"></div>
+  </div>
+
+  <div class="slide">
+    <h2 class="stitle gold an">ಸಹಾಯಕ ಸಿಬ್ಬಂದಿ</h2>
+    <div class="support">
+      <div class="grp an" style="--i:2"><h3>ಅಡುಗೆ ಸಿಬ್ಬಂದಿಕಾರರು</h3><div class="st"><i>1</i><span>ಶ್ರೀಮತಿ ಲಕ್ಷ್ಮಿ ಬಿ. ಪಾಟೀಲ್</span></div><div class="st"><i>2</i><span>ಶ್ರೀಮತಿ ರೇಖಾ ಮ. ಅಂಬಿ</span></div><div class="st"><i>3</i><span>ಶ್ರೀಮತಿ ಸಾವಿತ್ರಿ ಹಡಹಳ್ಳಿ</span></div></div>
+      <div class="grp an" style="--i:5"><h3>ಬಸ್ ಚಾಲಕರು</h3><div class="st"><i>1</i><span>ಅವನೇನು ಅಡವೆಪ್ಪ ಜಂಬಗಿ</span></div><div class="st"><i>2</i><span>ಸಂಗಮೇಶ ತೆಲಸಂಗ</span></div><div class="st"><i>3</i><span>ಸದಾಶಿವ ಕೋಳಿ</span></div></div>
+      <div class="grp an" style="--i:8"><h3>ಗುಮಾಸ್ತ</h3><div class="st"><i>1</i><span>ಮಹೇಶ್ ಕೋಳಿ</span></div></div>
+      <div class="grp an" style="--i:11"><h3>ಸ್ವಚ್ಛತಾಕಾರರು</h3><div class="st"><i>1</i><span>ಶಿವಾಕ್ಕ ಕೋಳಿ</span></div><div class="st"><i>2</i><span>ಈರಯ್ಯ ಮಠಪತಿ</span></div><div class="st"><i>3</i><span>ಗೌರಕ್ಕ ಮಠಪತಿ</span></div></div>
+    </div>
+  </div>
+
+  <div class="navrow">
+    <button class="btn" id="introBack" type="button">Back</button>
+    <div class="dots" id="dots"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+    <button class="btn go" id="introNext" type="button">ಮುಂದೆ · Next</button>
+  </div>
+</section>
+
+<section class="scr" id="setup">
+  <form class="card" id="setupForm">
+    <h2 class="gold" id="suTitle">Set up the quiz</h2>
+    <div class="two"><label class="row" for="suName"><span id="suNameL">Session name</span><input class="inp" id="suName" type="text" maxlength="40" autocomplete="off"></label><label class="row" for="suHost"><span id="suHostL">Host name</span><input class="inp" id="suHost" type="text" maxlength="40" autocomplete="off"></label></div>
+    <div class="note" id="suInfo"></div>
+    <div class="row"><span id="suTeams">Team names</span><div class="tnames" id="tnames"></div></div>
+    <div class="row"><span id="suLang">Question language</span><div class="chips" id="cLang"></div></div>
+    <div class="row"><span id="suT">Timer per question</span><div class="chips" id="cT"></div></div>
+    <div class="row"><span id="suLap">Second lap order</span><div class="chips" id="cLap"></div></div>
+    <div class="note" id="suNote"></div>
+    <div class="rlist" id="suMarks"></div>
+    <div class="navrow" style="justify-content:space-between">
+      <div class="tools"><button class="btn" id="suBack" type="button">Sessions</button><button class="btn" id="suReset" type="button">Reset marks</button><button class="btn" id="suDel" type="button">Delete session</button></div>
+      <button class="btn go" id="suStart" type="submit">Start the quiz</button>
+    </div>
+  </form>
+</section>
+
+<section class="scr" id="game">
+  <div class="gbar">
+    <div class="badge" id="gBadge"></div><div class="note" id="gHost"></div>
+    <div class="tools">
+      <button class="btn" id="gLang" type="button">ಕನ್ನಡ</button>
+      <button class="btn" id="gRead" type="button">Read aloud</button>
+      <button class="btn" id="gSound" type="button">Sound: On</button>
+      <button class="btn" id="gFs" type="button">Full screen</button>
+      <button class="btn" id="gBoard" type="button">Scoreboard</button>
+      <button class="btn" id="gSetup" type="button">Setup</button>
+    </div>
+  </div>
+  <div class="gmain">
+    <div class="play">
+      <div class="meta"><div class="turn"><small id="gInfo"></small><span class="gold" id="gTeam"></span></div>
+        <div class="tring" id="gTimer"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#3a3d48" stroke-width="6"/><circle id="gArc" cx="40" cy="40" r="34" fill="none" stroke="#dfe4ec" stroke-width="6" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="0"/></svg><b id="gSec"></b></div></div>
+      <div class="qbox" id="gQ"></div>
+      <div class="opts" id="gOpts"></div>
+      <div class="msg" id="gMsg" role="status"></div>
+      <div class="acts">
+        <div class="tools"><button class="btn" id="gFF" type="button">50 : 50</button><button class="btn" id="gSwap" type="button">Replace question</button><button class="btn" id="gAgain" type="button">Ask again</button><button class="btn" id="gSkip" type="button">Skip</button></div>
+        <button class="btn go" id="gMain" type="button">Lock answer</button>
+      </div>
+    </div>
+    <div class="side">
+      <h3 id="sdSub">Subject</h3><div class="tabs" id="gTabs"></div>
+      <h3 id="sdQ">Question</h3><div class="nums" id="gNums"></div>
+      <h3 id="sdSc">Scores</h3><div class="scs" id="gScores"></div>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="result">
+  <div class="card">
+    <h2 class="gold" id="rTitle"></h2>
+    <div class="rlist" id="rList"></div>
+    <div class="navrow"><button class="btn" id="rBack" type="button">Back to questions</button><button class="btn" id="rSess" type="button">Sessions</button></div>
+  </div>
+</section>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card"><h2 class="gold" id="mTitle"></h2><div class="rlist" id="mBody"></div><button class="btn go" id="mClose" type="button">Continue</button></div></div>
+
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
