@@ -93,6 +93,7 @@ h1,h2,h3,figure{margin:0;text-wrap:balance}
 .tring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-disp);font-size:24px;font-variant-numeric:tabular-nums}
 .qbox{background:linear-gradient(160deg,#26262ff5,#0e0e13f5);border:1px solid var(--gold);box-shadow:0 0 30px #e8c35a2e,inset 0 0 40px #00000080;border-radius:22px;padding:clamp(16px,3vw,30px);font-size:clamp(20px,2.7vw,34px);font-weight:600;line-height:1.4;text-align:center;animation:qin .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes qin{from{opacity:0;transform:scale(.95)}}
+.qpic{width:min(23vh,50vw);aspect-ratio:4/5;border-radius:16px;margin:0 auto 8px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .opt{display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(180deg,#24242ef5,#121217f5);border:1px solid var(--sil2);border-radius:999px;padding:13px 22px;font-size:clamp(17px,2vw,25px);font-weight:600;transition:transform .2s,background .25s,border-color .25s;animation:rise .5s backwards;animation-delay:calc(var(--i)*110ms + 250ms);min-width:0}
 .opt i{font-style:normal;font-family:var(--f-disp);color:var(--gold);min-width:1.4em}
