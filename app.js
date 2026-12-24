@@ -1,14 +1,19 @@
-/* Jnana Patha Quiz v3.3 — login, saved sessions, six teams, 12 team + 2 audience questions per subject; General Knowledge questions 7 to 12 are picture questions */
+/* Jnana Patha Quiz v3.4 — login, saved sessions, six teams, 12 team + 2 audience questions per subject; General Knowledge questions 7 to 12 are picture questions */
 const QUESTIONS=(RAW1+"\n"+RAW2).split("\n").map((l,i)=>{const p=l.split("|"),q={id:"q"+i,s:p[0],c:+p[1],a:+p[2],q:p[3],o:p.slice(4,8)};if(p[8]){q.kq=p[8];if(p[9])q.ko=p.slice(9,13)}return q});
 /* picture round: the photo is img/poets/<key>.jpg; three other names from the list are the wrong options */
 const POETS=[["kuvempu","Kuvempu","ಕುವೆಂಪು"],["bendre","D. R. Bendre","ದ.ರಾ. ಬೇಂದ್ರೆ"],["karnad","Girish Karnad","ಗಿರೀಶ್ ಕಾರ್ನಾಡ್"],["masti","Masti Venkatesha Iyengar","ಮಾಸ್ತಿ ವೆಂಕಟೇಶ ಅಯ್ಯಂಗಾರ್"],["karanth","K. Shivaram Karanth","ಕೆ. ಶಿವರಾಮ ಕಾರಂತ"],["pai","M. Govinda Pai","ಎಂ. ಗೋವಿಂದ ಪೈ"],["tagore","Rabindranath Tagore","ರವೀಂದ್ರನಾಥ ಟ್ಯಾಗೋರ್"]];
 POETS.forEach((p,i)=>{const d=[1,3,5].map(k=>POETS[(i+k)%POETS.length]),a=(i*3+1)%4;d.splice(a,0,p);QUESTIONS.push({id:"p"+i,s:"pic",c:0,a,q:"Who is this writer?",o:d.map(z=>z[1]),kq:"ಈ ಸಾಹಿತಿ ಯಾರು?",ko:d.map(z=>z[2]),img:"poets/"+p[0]})});
+/* song questions: audio/<key>.mp3 plays for 15 seconds; list entries are [key, English title, Kannada title]. Needs at least 4 songs. */
+const SONGS=window.SONGS||[];
+if(SONGS.length>=4)SONGS.forEach((p,i)=>{const d=[1,2,3].map(k=>SONGS[(i+k)%SONGS.length]),a=(i*3+2)%4;d.splice(a,0,p);QUESTIONS.push({id:"a"+i,s:"aud",c:0,a,q:"Listen. Which song is this?",o:d.map(z=>z[1]),kq:"ಕೇಳಿ. ಇದು ಯಾವ ಹಾಡು?",ko:d.map(z=>z[2]),snd:p[0]})});
 const STAFF=["ಶ್ರೀ ಸಂತೋಷ್ ರಾಮಚಂದ್ರ ಸಾಬಣೆ","ಶ್ರೀ ಪರಗೊಂಡ ರಾಣಪ್ಪ ಕಟ್ಟಿ","ಲೋಹಿತ್ ಮೇತ್ರಿ","ಈರಣ್ಣ ಗಂಗಾಪುರ","ಕಿರಣ್ ನಾಗವಗೋಳ","ಶ್ರೀಮತಿ ಭಾಗ್ಯಶ್ರೀ ಸಿಂಧೆ","ಕುಮಾರ ಮಿಲನ ಬಿಳ್ಳೂರ","ಕವಿತಾ ಕಾಳೆ","ಶ್ರೀಮತಿ ಆರತಿ ತೇಲಿ","ಶ್ರೀಮತಿ ಸಂಗೀತ ಇಂಗಳಗಿ","ಕುಮಾರ್ ಶಿವಾನಂದ ಠಕ್ಕನವರ","ಕುಮಾರಿ ನಿತಾ ಮನಿಕೇರಿ","ಕುಮಾರಿ ದಾನಮ್ಮ ಬಂಗಿ","ಕುಮಾರ ರಫೀಕ್ ಮುಲ್ಲಾ","ಶ್ರೀ ಸದಾಶಿವ ಸತ್ತಿ ಗೌಡರ","ಕುಮಾರಿ ಪೂಜಾ ಆದೇಪ್ಪನವರ","ಕುಮಾರಿ ತನುಜಾ ದೇಗೌಡ","ಶ್ರೀಮತಿ ಸುಷ್ಮಾ ಖೇಬ್ಬಾಣಿ","ಕುಮಾರಿ ಅಮೃತ ಅಡಹಳ್ಳಿ","ಶ್ರೀಮತಿ ಮಹಾನಂದ ಮೋದಿ","ಕುಮಾರಿ ಮಹಾಲಕ್ಷ್ಮಿ ಹಿಪ್ಪರಗಿ","ಶ್ರೀಮತಿ ಸುಧಾ ಬಾಬಾನಗರ","ನಿರ್ಮಲ ಕಮಲದಿನ್ನಿ"];
 const SUBJ={kan:{en:"Kannada",kn:"ಕನ್ನಡ"},eng:{en:"English",kn:"ಇಂಗ್ಲಿಷ್"},hin:{en:"Hindi",kn:"ಹಿಂದಿ"},soc:{en:"Social Science",kn:"ಸಮಾಜ ವಿಜ್ಞಾನ"},sci:{en:"Science",kn:"ವಿಜ್ಞಾನ"},mat:{en:"Mathematics",kn:"ಗಣಿತ"},gk:{en:"General Knowledge",kn:"ಸಾಮಾನ್ಯ ಜ್ಞಾನ"},pic:{en:"Recognise the Writer",kn:"ಸಾಹಿತಿಯನ್ನು ಗುರುತಿಸಿ"}};
 const ORDER=["kan","eng","hin","soc","sci","mat","gk"],NT=6,PTS=10,LAST=4;
 /* questions in a round, and how many of them go to teams (the rest go to the audience) */
 const NQ=s=>14,TQ=s=>12;
 /* six writer photos take the second lap of General Knowledge (questions 7 to 12); the seventh name is only a wrong option */
+/* up to six songs take the second lap of Kannada (questions 7 to 12) */
+function songs(st,sp){if(SONGS.length<4||st.kan.some(c=>c.id[0]==="a"))return;for(let i=0;i<Math.min(6,SONGS.length);i++){const c=st.kan[6+i];if(c&&!c.res){sp.kan.unshift(c.id);c.id="a"+i}}}
 function pics(st,sp){const a=st.gk[12];if(a&&a.id==="p6"&&sp.gk.length){a.id=sp.gk.shift();a.res=null;a.sel=null}if(st.gk.some(c=>c.id[0]==="p"))return;for(let i=0;i<6;i++){const c=st.gk[6+i];if(c&&!c.res){sp.gk.unshift(c.id);c.id="p"+i}}}
 const USERS=[["Headmaster","123456"],["Teacher 1","123456"],["Teacher 2","123456"],["Teacher 3","123456"],["Teacher 4","123456"]];
 const T={en:{setup:"Set up the quiz",teams:"Team names",lang:"Question language",timer:"Timer per question",lap:"Second lap order",rev:"Turn back (6 to 1)",same:"Same order (1 to 6)",off:"Off",note:"7 subjects. Each has 12 team questions (2 per team, "+PTS+" points each) and 2 audience questions with no marks, which can be skipped.",start:"Start the quiz",resume:"Continue the quiz",reset:"Reset marks",reset2:"Press again to clear all scores",intro:"Replay introduction",lock:"Lock answer",next:"Next question",nextSub:s=>"Next subject: "+s,finish:"Final scores",read:"Read aloud",sound:on=>"Sound: "+(on?"On":"Off"),fs:"Full screen",board:"Scoreboard",setupB:"Setup",pick:"Choose an option",sure:"Selected. Press Lock answer to confirm.",locked:"Answer locked…",right:"Correct answer!  +"+PTS,wrong:a=>"Wrong answer. Correct answer: "+a,time:a=>"Time is up. Correct answer: "+a,skipped:"Question skipped.",q:(a,b)=>"Question "+a+" of "+b,cl:c=>"Class "+c,turn:"Turn",swap:"Replace question",again:"Ask again",skip:"Skip",sub:"Subject",ques:"Question",scores:"Scores",back:"Back to questions",cont:"Continue",team:n=>"Team "+n,sayR:"Correct answer",sayW:"Wrong answer. Next question.",sayS:"Question skipped",aud:"Audience",rightA:"Correct answer!",sessions:"Sessions",newS:"New session",sess:n=>"Session "+n,sname:"Session name",host:"Host name",hostL:"Host",del:"Delete session",del2:"Press again to delete",logout:"Log out",ans:(a,b)=>a+" of "+b+" answered",none:"No saved sessions yet. Press New session.",by:"Created by",open:"Open / Edit",delS:"Delete"},
@@ -19,7 +24,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const byId=Object.fromEntries(QUESTIONS.map(q=>[q.id,q]));
 
 /* 14 questions per subject, taken class by class (7, 8, 9, 10, 7, …): 12 for teams, 2 for the audience; the rest are spares */
-function plan(){const st={},sp={};for(const s of ORDER){const N=NQ(s),g=[0,7,8,9,10].map(c=>QUESTIONS.filter(q=>q.s===s&&q.c===c).map(q=>q.id)),pick=[];while(pick.length<N&&g.some(a=>a.length))for(const a of g)if(a.length&&pick.length<N)pick.push(a.shift());st[s]=pick.map(id=>({id,res:null,sel:null}));sp[s]=g.flat()}pics(st,sp);return{st,sp}}
+function plan(){const st={},sp={};for(const s of ORDER){const N=NQ(s),g=[0,7,8,9,10].map(c=>QUESTIONS.filter(q=>q.s===s&&q.c===c).map(q=>q.id)),pick=[];while(pick.length<N&&g.some(a=>a.length))for(const a of g)if(a.length&&pick.length<N)pick.push(a.shift());st[s]=pick.map(id=>({id,res:null,sel:null}));sp[s]=g.flat()}pics(st,sp);songs(st,sp);return{st,sp}}
 function newCur(){return{sel:null,hidden:[],left:S.timer,phase:"ask",timeup:false}}
 function fresh(){const p=plan();return{id:"s"+Date.now().toString(36)+Math.floor(Math.random()*1e4),name:"",host:"",by:A.user||"",at:new Date().toISOString().slice(0,10),lang:"en",timer:45,rev:true,teams:Array(NT).fill(""),scores:Array(NT).fill(0),ff:Array(NT).fill(false),si:0,qi:0,st:p.st,sp:p.sp,cur:null,started:false}}
 /* A = this device (who is logged in, saved sessions); S = the session that is open */
@@ -38,6 +43,10 @@ function setSound(on){A.sound=on;if(!on){bed(false);try{speechSynthesis.cancel()
 function speak(text,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.92;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 /* spoken verdict: Kannada only when the device has a Kannada voice */
 function say(k){if(!A.sound)return;try{const kn=S.lang==="kn"&&speechSynthesis.getVoices().some(v=>/^kn/i.test(v.lang));setTimeout(()=>speak(T[kn?"kn":"en"][k],kn?"kn-IN":"en-IN"),700)}catch(e){}}
+/* a song clip: 15 seconds, then it stops by itself */
+const CLIP=new Audio();let clipT=null;
+function stopClip(){clearTimeout(clipT);try{CLIP.pause()}catch(e){}const b=$("gPlay");if(b)b.textContent="▶ 15 s";if(A.screen==="game")bed(true)}
+function playClip(k){stopClip();bed(false);CLIP.src=(window.SOUNDS||{})[k]||"audio/"+k+".mp3";CLIP.currentTime=0;const b=$("gPlay");CLIP.play().then(()=>{if(b)b.textContent="■ Stop";clipT=setTimeout(stopClip,15000)}).catch(()=>{if(b)b.textContent="Song file missing"})}
 function fullscreen(){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}}
 
 /* ---------- background stage: gold and silver rings ---------- */
@@ -50,7 +59,7 @@ x.globalAlpha=1;if(!still)requestAnimationFrame(draw)}
 addEventListener("resize",()=>{size();if(still)draw(0)});size();draw(0)})();
 
 /* ---------- screens ---------- */
-function show(name){A.screen=name;for(const s of document.querySelectorAll(".scr"))s.classList.toggle("on",s.id===name);bed(name==="game");if(name!=="game")stopTimer();save()}
+function show(name){A.screen=name;for(const s of document.querySelectorAll(".scr"))s.classList.toggle("on",s.id===name);bed(name==="game");if(name!=="game"){stopTimer();stopClip()}save()}
 function labels(){const t=L();$("introSound").textContent=$("gSound").textContent=t.sound(A.sound);$("introFs").textContent=$("gFs").textContent=t.fs;$("gRead").textContent=t.read;$("gBoard").textContent=t.board;$("gSetup").textContent=t.setupB;$("gLang").textContent=S.lang==="en"?"ಕನ್ನಡ":"English";$("suTitle").textContent=t.setup;$("suNameL").textContent=t.sname;$("suHostL").textContent=t.host;$("suTeams").textContent=t.teams;$("suLang").textContent=t.lang;$("suT").textContent=t.timer;$("suLap").textContent=t.lap;$("suNote").textContent=t.note;$("suStart").textContent=S.started?t.resume:t.start;$("suReset").textContent=armed==="reset"?t.reset2:t.reset;$("suDel").textContent=armed==="del"?t.del2:t.del;$("suBack").textContent=$("rSess").textContent=$("seTitle").textContent=t.sessions;$("seIntro").textContent=t.intro;$("seOut").textContent=t.logout;$("seNew").textContent=t.newS;$("rBack").textContent=t.back;$("mClose").textContent=t.cont;$("gSwap").textContent=t.swap;$("gAgain").textContent=t.again;$("gSkip").textContent=t.skip;$("sdSub").textContent=t.sub;$("sdQ").textContent=t.ques;$("sdSc").textContent=t.scores}
 
 /* photos: built-in picture, or one chosen on this device by tapping the frame */
@@ -108,7 +117,7 @@ const atEnd=()=>S.si===ORDER.length-1&&S.qi===LEN()-1;
 function renderGame(fr){const t=L(),sub=ORDER[S.si],c=cell(),q=byId[c.id],x=qtext(q),tm=teamOf(S.qi),done=!!c.res,cu=S.cur,ans="ABCD"[q.a]+". "+x.o[q.a],NTQ=TQ(sub);labels();
 $("gBadge").innerHTML='<svg viewBox="0 0 64 64">'+ICON[sub]+'</svg><span>'+esc(SUBJ[sub][S.lang])+(q.c?" · "+esc(t.cl(q.c)):"")+"</span>";
 $("gInfo").textContent=(tm<0?t.aud+" "+(S.qi-NTQ+1):t.q(S.qi+1,NTQ))+" · "+t.turn;$("gHost").textContent=(S.name?S.name+" · ":"")+(S.host?t.hostL+": "+S.host:"");$("gTeam").textContent=tn(tm);
-const qb=$("gQ");if(q.img){if(qb.dataset.img!==q.img){qb.innerHTML='<label class="ph qpic"><img data-k="'+q.img+'" alt=""><input type="file" accept="image/*" hidden data-k="'+q.img+'"></label><div></div>';qb.dataset.img=q.img;wire(qb)}qb.lastChild.textContent=x.q}else{qb.dataset.img="";qb.textContent=x.q}if(fr){qb.style.animation="none";void qb.offsetWidth;qb.style.animation=""}
+const qb=$("gQ");if(q.img){if(qb.dataset.img!==q.img){qb.innerHTML='<label class="ph qpic"><img data-k="'+q.img+'" alt=""><input type="file" accept="image/*" hidden data-k="'+q.img+'"></label><div></div>';qb.dataset.img=q.img;wire(qb)}qb.lastChild.textContent=x.q}else if(q.snd){if(qb.dataset.img!=="snd:"+q.snd){qb.innerHTML='<button type="button" class="btn go" id="gPlay" style="margin-bottom:12px">▶ 15 s</button><div></div>';qb.dataset.img="snd:"+q.snd;$("gPlay").onclick=()=>{if(CLIP.paused)playClip(q.snd);else stopClip()}}qb.lastChild.textContent=x.q}else{qb.dataset.img="";qb.textContent=x.q}if(fr){qb.style.animation="none";void qb.offsetWidth;qb.style.animation=""}
 const shown=done&&c.res!=="s";
 $("gOpts").innerHTML=x.o.map((o,i)=>{let k="opt";if(!done){if(cu.hidden.includes(i))k+=" gone";if(cu.sel===i)k+=" sel"+(cu.phase==="locked"?" lock":"")}else if(shown){if(i===q.a)k+=" ok";else if(i===c.sel)k+=" no"}
 return '<button type="button" class="'+k+'" style="--i:'+(fr?i:-3)+'" data-i="'+i+'"'+(done||cu.phase!=="ask"?" disabled":"")+"><i>"+"ABCD"[i]+"</i><span>"+esc(o)+"</span></button>"}).join("");
@@ -132,7 +141,7 @@ function lockIn(){const cu=S.cur;if(cell().res||cu.phase!=="ask"||cu.sel===null)
 function reveal(){const cu=S.cur,c=cell(),q=byId[c.id];stopTimer();clearTimeout(pending);if(c.res)return;c.sel=cu.sel;
 if(cu.sel===q.a){c.res="r";if(teamOf(S.qi)>=0)S.scores[teamOf(S.qi)]+=PTS;SFX.right();say("sayR")}else{c.res=cu.timeup?"t":"w";SFX.wrong();say("sayW")}renderGame()}
 function undo(){const c=cell();if(c.res==="r"&&teamOf(S.qi)>=0)S.scores[teamOf(S.qi)]-=PTS;c.res=null;c.sel=null;clearTimeout(pending)}
-function go(si,qi){stopTimer();clearTimeout(pending);S.si=si;S.qi=qi;S.cur=newCur();SFX.whoosh();renderGame(true)}
+function go(si,qi){stopClip();stopTimer();clearTimeout(pending);S.si=si;S.qi=qi;S.cur=newCur();SFX.whoosh();renderGame(true)}
 function next(){if(S.qi<LEN()-1)go(S.si,S.qi+1);else if(S.si<ORDER.length-1)go(S.si+1,0);else finish()}
 function mainBtn(){SFX.click();if(cell().res)next();else lockIn()}
 $("gMain").onclick=mainBtn;
@@ -155,7 +164,7 @@ addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const k=e.ke
 /* everything is saved on this device, so a reload or a closed tab loses nothing */
 function save(){const d=JSON.stringify(A);try{localStorage.setItem("jp3-app",d)}catch(e){}try{window.claude?.hot?.snapshot(()=>JSON.parse(d))}catch(e){}}
 function valid(d){return d&&d.id&&d.st&&d.sp&&Array.isArray(d.teams)&&d.teams.length===NT&&ORDER.every(s=>Array.isArray(d.st[s])&&d.st[s].length===NQ(s)&&d.st[s].every(c=>byId[c.id])&&Array.isArray(d.sp[s]))}
-function boot(d){if(!d||!Array.isArray(d.list)){try{d=JSON.parse(localStorage.getItem("jp3-app"))}catch(e){d=null}}if(d&&Array.isArray(d.list)){for(const z of d.list)if(z&&z.st&&z.sp&&Array.isArray(z.st.gk)&&Array.isArray(z.sp.gk)){pics(z.st,z.sp);if(z.si>=ORDER.length){z.si=ORDER.length-1;z.qi=0;z.cur=null}}d.list=d.list.filter(valid);A=Object.assign(A,d);const s=A.list.find(z=>z.id===A.sid);if(s){S=s;if(!S.cur&&S.started)S.cur=newCur();if(S.cur&&S.cur.phase==="locked")S.cur.phase="ask"}else A.sid=null}
+function boot(d){if(!d||!Array.isArray(d.list)){try{d=JSON.parse(localStorage.getItem("jp3-app"))}catch(e){d=null}}if(d&&Array.isArray(d.list)){for(const z of d.list)if(z&&z.st&&z.sp&&Array.isArray(z.st.gk)&&Array.isArray(z.sp.gk)){pics(z.st,z.sp);if(Array.isArray(z.st.kan)&&Array.isArray(z.sp.kan))songs(z.st,z.sp);if(z.si>=ORDER.length){z.si=ORDER.length-1;z.qi=0;z.cur=null}}d.list=d.list.filter(valid);A=Object.assign(A,d);const s=A.list.find(z=>z.id===A.sid);if(s){S=s;if(!S.cur&&S.started)S.cur=newCur();if(S.cur&&S.cur.phase==="locked")S.cur.phase="ask"}else A.sid=null}
 renderLogin();labels();slide(A.slide,true);const has=!!A.sid;
 if(!A.user)show("login");else if(A.screen==="setup"&&has)openSetup();else if(A.screen==="game"&&has&&S.cur){show("game");renderGame(true)}else if(A.screen==="result"&&has){$("rTitle").textContent=L().finish;$("rList").innerHTML=rows(false);show("result")}else if(A.screen==="intro")show("intro");else openSessions()}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
